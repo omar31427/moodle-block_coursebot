@@ -1,0 +1,24 @@
+{{!
+    @template block_coursebot/chat
+
+    Chat box for the Course Assistant block.
+
+    Context variables required for this template:
+    * courseid - ID of the current course
+    * uniqid - unique ID for this block instance
+
+    Example context (json):
+    {
+        "courseid": 2,
+        "uniqid": "abc123"
+    }
+}}
+<div class="coursebot" data-region="coursebot" data-courseid="{{courseid}}">
+    <div class="coursebot-messages mb-2" data-region="messages" aria-live="polite"></div>
+    <form class="coursebot-form" data-region="form">
+        <label for="coursebot-question-{{uniqid}}" class="visually-hidden">{{#str}} questionlabel, block_coursebot {{/str}}</label>
+        <textarea id="coursebot-question-{{uniqid}}" class="form-control mb-2" rows="2" maxlength="1000"
+            placeholder="{{#str}} questionplaceholder, block_coursebot {{/str}}"></textarea>
+        <button type="submit" class="btn btn-primary w-100">{{#str}} send, block_coursebot {{/str}}</button>
+    </form>
+</div>
