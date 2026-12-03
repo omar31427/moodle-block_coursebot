@@ -14,11 +14,6 @@ class block_coursebot extends block_base {
             return $this->content;
         }
 
-        $a = new stdClass();
-        $a->user = fullname($USER);
-        $a->course = format_string($this->page->course->fullname);
-        $a->id = $this->page->course->id;
-
         $this->content = new stdClass;
 
         $data = ['courseid' => $this->page->course->id];        

@@ -11,3 +11,4 @@ $string['servicenotconfigured'] = 'Service: not configured';
 $string['questionlabel'] = 'Ask a question about this course';
 $string['questionplaceholder'] = 'Ask a question about this course...';
 $string['send'] = 'Send';
+$string['coursebot:ask'] = 'Ask the Course Assistant questions';
