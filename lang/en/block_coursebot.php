@@ -12,3 +12,5 @@ $string['questionlabel'] = 'Ask a question about this course';
 $string['questionplaceholder'] = 'Ask a question about this course...';
 $string['send'] = 'Send';
 $string['coursebot:ask'] = 'Ask the Course Assistant questions';
+$string['serviceunavailable'] = 'The Course Assistant is unavailable right now. Please try again later.';
+$string['servicenotconfigured'] = 'the configurations for Course Assistant are not set';

@@ -24,6 +24,9 @@ class ask extends external_api {
             ]
         );
 
+        global $CFG;
+        require_once($CFG->libdir . '/filelib.php');   // this is where the \curl class lives
+
         $context = \context_course::instance($params['courseid']);
         self::validate_context($context);
         
@@ -34,9 +37,49 @@ class ask extends external_api {
             throw new \invalid_parameter_exception('the question is too long or non existent');
         }
         
+        $serviceurl = get_config('block_coursebot', 'serviceurl');
+        $apikey = get_config('block_coursebot', 'apikey');
+        if (!$serviceurl || !$apikey) {
+            throw new \moodle_exception('servicenotconfigured','block_coursebot');
+        }
+
+        $curl = new \curl();
+        $curl->setHeader(['Content-Type: application/json', 'X-Api-Key: '. $apikey]);
+        $body = json_encode(['course_id' => $params['courseid'], 'question' => $question]);
+        $url = $serviceurl . '/ask';
+        $response = $curl->post($url, $body, ['CURLOPT_CONNECTTIMEOUT' => 5, 'CURLOPT_TIMEOUT' => 60]);
+
+        if ($curl->get_errno() !== 0) {
+            throw new \moodle_exception('serviceunavailable', 'block_coursebot');
+        }
+
+        $httpcode = $curl->get_info()['http_code'];
+        if ($httpcode == 401) {
+            debugging('RAG service rejected the API key (401). Check the block settings.', DEBUG_DEVELOPER);
+            throw new \moodle_exception('serviceunavailable', 'block_coursebot');
+        }
+
+        if ($httpcode != 200) {
+            throw new \moodle_exception('serviceunavailable', 'block_coursebot');
+        }
+
+        $data = json_decode($response, true);
+        if( !is_array($data) || empty($data['answer'])) {
+            throw new \moodle_exception('serviceunavailable', 'block_coursebot');
+
+        }
+
+        $sources = [];
+        foreach ($data['sources'] ?? [] as $answer) {
+            $sources[] =[
+                'number' => (int) $answer['number'],
+                'source' => (string) $answer['source'],
+                'page' => (int) $answer['page']
+            ];
+        }
         return [
-            'answer' => 'You axed' . $params['question'],
-            'sources' => [],
+            'answer' => $data['answer'],
+            'sources' => $sources,
         ];
     }
 
