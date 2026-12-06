@@ -34,3 +34,18 @@
 .block_coursebot textarea {
     resize: vertical;
 }
+
+.block_coursebot .coursebot-message {
+    white-space: pre-wrap;
+}
+
+.block_coursebot .coursebot-message-error {
+    background-color: #fbe9e9;
+    color: #8a1c1c;
+}
+
+.block_coursebot .coursebot-sources {
+    white-space: normal;
+    margin: 0.5rem 0 0;
+    padding-inline-start: 1.2rem;
+}

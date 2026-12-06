@@ -24,9 +24,6 @@ class ask extends external_api {
             ]
         );
 
-        global $CFG;
-        require_once($CFG->libdir . '/filelib.php');   // this is where the \curl class lives
-
         $context = \context_course::instance($params['courseid']);
         self::validate_context($context);
         
@@ -37,8 +34,12 @@ class ask extends external_api {
             throw new \invalid_parameter_exception('the question is too long or non existent');
         }
         
+        global $CFG;
+        require_once($CFG->libdir . '/filelib.php');   // this is where the \curl class lives
+
         $serviceurl = get_config('block_coursebot', 'serviceurl');
         $apikey = get_config('block_coursebot', 'apikey');
+
         if (!$serviceurl || !$apikey) {
             throw new \moodle_exception('servicenotconfigured','block_coursebot');
         }
@@ -46,7 +47,7 @@ class ask extends external_api {
         $curl = new \curl();
         $curl->setHeader(['Content-Type: application/json', 'X-Api-Key: '. $apikey]);
         $body = json_encode(['course_id' => $params['courseid'], 'question' => $question]);
-        $url = $serviceurl . '/ask';
+        $url = rtrim($serviceurl, '/') . '/ask';
         $response = $curl->post($url, $body, ['CURLOPT_CONNECTTIMEOUT' => 5, 'CURLOPT_TIMEOUT' => 60]);
 
         if ($curl->get_errno() !== 0) {
@@ -70,11 +71,11 @@ class ask extends external_api {
         }
 
         $sources = [];
-        foreach ($data['sources'] ?? [] as $answer) {
+        foreach ($data['sources'] ?? [] as $source) {
             $sources[] =[
-                'number' => (int) $answer['number'],
-                'source' => (string) $answer['source'],
-                'page' => (int) $answer['page']
+                'number' => (int) $source['number'],
+                'source' => (string) $source['source'],
+                'page' => (int) $source['page']
             ];
         }
         return [

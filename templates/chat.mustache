@@ -10,10 +10,11 @@
     Example context (json):
     {
         "courseid": 2,
-        "uniqid": "abc123"
+        "uniqid": "abc123",
+        chatbotid: "as21e"
     }
 }}
-<div class="coursebot" data-region="coursebot" data-courseid="{{courseid}}">
+<div id="{{chatbotid}}" class="coursebot" data-region="coursebot" data-courseid="{{courseid}}">
     <div class="coursebot-messages mb-2" data-region="messages" aria-live="polite"></div>
     <form class="coursebot-form" data-region="form">
         <label for="coursebot-question-{{uniqid}}" class="visually-hidden">{{#str}} questionlabel, block_coursebot {{/str}}</label>

@@ -14,3 +14,4 @@ $string['send'] = 'Send';
 $string['coursebot:ask'] = 'Ask the Course Assistant questions';
 $string['serviceunavailable'] = 'The Course Assistant is unavailable right now. Please try again later.';
 $string['servicenotconfigured'] = 'the configurations for Course Assistant are not set';
+$string['thinking'] = 'Thinking…';

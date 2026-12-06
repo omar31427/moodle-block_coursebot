@@ -16,10 +16,14 @@ class block_coursebot extends block_base {
 
         $this->content = new stdClass;
 
-        $data = ['courseid' => $this->page->course->id];        
+        $elementid = \html_writer::random_id('block_coursebot_');   // unique id like block_coursebot_a1b2c3
+        $this->page->requires->js_call_amd('block_coursebot/chat', 'init', [$elementid]);
+
+        $data = ['courseid' => $this->page->course->id,
+                 'chatbotid' => $elementid];        
         $this->content->text = $OUTPUT->render_from_template('block_coursebot/chat', $data);
         $this->content->footer = '';
-      
+        
         $serviceurl = get_config('block_coursebot', 'serviceurl');
         $apikey = get_config('block_coursebot', 'apikey');
         
