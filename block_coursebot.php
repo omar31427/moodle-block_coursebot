@@ -24,6 +24,15 @@ class block_coursebot extends block_base {
         $this->content->text = $OUTPUT->render_from_template('block_coursebot/chat', $data);
         $this->content->footer = '';
         
+        $courseid = $this->page->course->id;
+        $context = \context_course::instance($courseid);
+
+        if (has_capability('block/coursebot:sync', $context)) {
+            $url = new moodle_url('/blocks/coursebot/sync.php', ['courseid' => $courseid]);
+            $this->content->text .= $OUTPUT->single_button($url, get_string('syncmaterial', 'block_coursebot'), 'post');
+
+        }
+        
         $serviceurl = get_config('block_coursebot', 'serviceurl');
         $apikey = get_config('block_coursebot', 'apikey');
         
