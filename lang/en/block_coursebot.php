@@ -23,3 +23,4 @@ $string['unchanged'] = 'Unchanged';
 $string['failed'] = 'Failed';
 $string['removed'] = 'Removed';
 $string['removalfailed'] = 'Could not remove deleted files from the Course Assistant. Try syncing again.';
+$string['syncsummary'] = '{$a->updated} updated, {$a->unchanged} unchanged, {$a->removed} removed, {$a->failed} failed';

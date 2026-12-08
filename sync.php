@@ -35,14 +35,14 @@ foreach ($files as $file) {
     ], ['CURLOPT_CONNECTTIMEOUT' => 5, 'CURLOPT_TIMEOUT' => 120]);
 
     if ($curl->get_errno() !== 0) {
-        $filesstatus[$filename] = get_string('failed', 'block_coursebot');
+        $filesstatus[$filename] = 'failed';
         continue;
     }
 
     $httpcode = $curl->get_info()['http_code'];
     if ($httpcode != 200) {
         debugging("Ingest of {$filename} failed with HTTP {$httpcode}: {$response}", DEBUG_DEVELOPER);
-        $filesstatus[$filename] = get_string('failed', 'block_coursebot');
+        $filesstatus[$filename] = 'failed';
         continue;
     }
 
@@ -53,19 +53,12 @@ foreach ($files as $file) {
     }
 
     if ($data[0]['status'] === 'unchanged') {
-        $filesstatus[$filename] = get_string('unchanged', 'block_coursebot');
+        $filesstatus[$filename] = 'unchanged';
     } else {
-        $filesstatus[$filename] = get_string('updated', 'block_coursebot');
+        $filesstatus[$filename] = 'unchanged';
     }
 }
 
-
-$lines = [];
-foreach ($filesstatus as $name => $status) {
-    $lines[] = s($name) . ': ' . $status;
-}
-
-// Tell the RAG service which files the course has now, so it can delete the rest.
 $manifestok = false;
 $curl = new \curl();
 $curl->setHeader(['Content-Type: application/json', 'X-Api-Key: ' . $apikey]);
@@ -82,7 +75,7 @@ if ($curl->get_errno() !== 0) {
     if (is_array($data)) {
         $manifestok = true;
         foreach ($data['removed'] ?? [] as $removedname) {
-            $filesstatus[$removedname] = get_string('removed', 'block_coursebot');
+            $filesstatus[$removedname] = 'removed';
         }
     }
 }
@@ -90,14 +83,24 @@ if ($curl->get_errno() !== 0) {
 // Build the result lines only now, so removed files are included.
 $lines = [];
 foreach ($filesstatus as $name => $status) {
-    $lines[] = s($name) . ': ' . $status;
+    $lines[] = s($name) . ': ' . get_string($status, 'block_coursebot');
 }
+
+$counts = array_count_values($filesstatus);
+$summary = (object)[
+    'updated'   => $counts['updated'] ?? 0,
+    'unchanged' => $counts['unchanged'] ?? 0,
+    'removed'   => $counts['removed'] ?? 0,
+    'failed'    => $counts['failed'] ?? 0,
+];
+$allok = $manifestok && $summary->failed === 0;
 
 $PAGE->set_title(get_string('syncmaterial', 'block_coursebot'));
 $PAGE->set_heading($course->fullname);
 
 echo $OUTPUT->header();
 echo $OUTPUT->heading(get_string('syncmaterial', 'block_coursebot'));
+echo $OUTPUT->notification(get_string('syncsummary', 'block_coursebot', $summary), $allok ? 'success' : 'error');
 if (!$manifestok) {
     echo $OUTPUT->notification(get_string('removalfailed', 'block_coursebot'), 'warning');
 }
