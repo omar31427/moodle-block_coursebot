@@ -48,14 +48,14 @@ foreach ($files as $file) {
 
     $data = json_decode($response, true);
     if (!is_array($data)) {
-        $filesstatus[$filename] = get_string('failed', 'block_coursebot');
+        $filesstatus[$filename] = 'failed';
         continue;
     }
 
     if ($data[0]['status'] === 'unchanged') {
         $filesstatus[$filename] = 'unchanged';
     } else {
-        $filesstatus[$filename] = 'unchanged';
+        $filesstatus[$filename] = 'updated';
     }
 }
 
