@@ -1,6 +1,6 @@
 # DEMO
 ![DEMO](docs/demo.gif)
-
+FULL VIDEO @ https://youtu.be/RvQD3deRC7c
 # Course Assistant block for Moodle (block_coursebot)
 
 A Moodle block that adds an AI assistant to a course. Students ask questions about the course and get answers **only from that course's material**, with the sources shown under each answer, in English, Hebrew or Arabic. If the answer isn't in the material, the assistant says it doesn't know instead of guessing. Teachers get a **Sync** button: after adding, changing, hiding or deleting course files, one click brings the assistant up to date.
