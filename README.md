@@ -1,5 +1,6 @@
 # DEMO
 ![DEMO](docs/demo.gif)
+
 FULL VIDEO @ https://youtu.be/RvQD3deRC7c
 # Course Assistant block for Moodle (block_coursebot)
 
